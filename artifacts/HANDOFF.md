@@ -6,7 +6,7 @@
 - Rule: `claim.metric.target_uncertainty` (WARN only), shared by chart and spec target audits.
 - Reuses target selection/status and uncertainty bounds; spec receipts and visible bindings must pass.
 - No schema change or new target/interval parameters.
-- Tests added in `tests/test_target_uncertainty.py`; CI execution pending. Review the CI result before merge.
+- Tests added in `tests/test_target_uncertainty.py`; initial CI passed the new tests but failed three stale rule-count assertions. Updated assertions from 128 to 129; review follow-up CI before merge.
 
 ## Resume Packet
 
