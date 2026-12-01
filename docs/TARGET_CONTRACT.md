@@ -140,3 +140,21 @@ A passing target contract does **not** prove:
 - target attainment is statistically significant.
 
 It proves only that one explicit observation, one scalar threshold, one operator, one tolerance, the visible rule, and narrow met/missed wording are mutually consistent.
+
+## Target attainment with uncertainty
+
+When valid target and uncertainty contracts describe the same metric, the audit
+checks the interval of the exact selected target observation, not other rows.
+If the point estimate meets the target but either interval endpoint does not,
+`claim.metric.target_uncertainty` emits `WARN` (a review signal, not a failure).
+For example, 0.81 meets an at-least 0.80 target, but a 95% confidence interval
+of [0.77, 0.85] includes values below the target.
+
+The existing target operator and absolute tolerance apply to both endpoints:
+`at_least`, `at_most`, and `equal` (including its tolerance band). An interval
+entirely inside the acceptance region, including an accepted boundary, produces
+no new finding. A missed point estimate, absent/malformed contract, mismatched
+metric, invalid bounds, or stale target receipt does not trigger this rule;
+existing contract checks retain their behavior. External specs must also have
+the existing visible target and interval bindings. No claim-text inference,
+rescaling, significance test, or probability of attainment is performed.

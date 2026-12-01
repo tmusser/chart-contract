@@ -11,6 +11,7 @@ from .audit import FAIL, PASS, WARN, AuditReport, _encoding_field, _encoding_typ
 from .target import (
     TARGET_CONTRACT_KEY,
     TARGET_INTENTS,
+    TargetSummary,
     build_target_summary,
     explicit_target_claim,
     normalize_target_declaration,
@@ -18,6 +19,13 @@ from .target import (
     spec_has_target_rule,
     target_declaration,
     target_receipts_match,
+    target_status,
+)
+from .uncertainty import (
+    chart_uncertainty_contract,
+    interval_bounds_status,
+    parse_uncertainty_contract,
+    spec_has_interval_binding,
 )
 
 
@@ -97,6 +105,12 @@ def audit_target_chart(report: AuditReport, chart: Any) -> None:
         ),
     )
     _add_claim_finding(report, claim_semantics, summary.target_met, field="claim")
+    raw_interval = chart_uncertainty_contract(chart)
+    if raw_interval is not None:
+        _add_target_uncertainty_finding(
+            report, chart.data, summary,
+            {"usermeta": {"uncertainty_contract": raw_interval}},
+        )
 
 
 def audit_target_spec(
@@ -198,6 +212,10 @@ def audit_target_spec(
                         f"target_met={summary.target_met} and stored receipts match."
                     ),
                 )
+                if spec_has_target_rule(spec, contract["target_value"]):
+                    _add_target_uncertainty_finding(
+                        report, frame, summary, spec, require_visible=True,
+                    )
             else:
                 report.add(
                     "data.metric.target_observation",
@@ -226,6 +244,68 @@ def audit_target_spec(
         report,
         claim_semantics,
         contract["target_met"],
+        field="claim",
+    )
+
+
+def _add_target_uncertainty_finding(
+    report: AuditReport,
+    frame: pd.DataFrame,
+    summary: TargetSummary,
+    spec: Mapping[str, Any],
+    *,
+    require_visible: bool = False,
+) -> None:
+    """Flag descriptive uncertainty about an attained point-estimate target."""
+    if not summary.target_met:
+        return
+
+    try:
+        interval = parse_uncertainty_contract(spec)
+    except ValueError:
+        # The independent uncertainty audit owns malformed-contract failures.
+        return
+    if interval is None or interval["estimate_field"] != summary.metric_field:
+        return
+
+    fields = {
+        "estimate_field": interval["estimate_field"],
+        "lower_field": interval["lower_field"],
+        "upper_field": interval["upper_field"],
+    }
+    valid, _ = interval_bounds_status(frame, **fields)
+    if not valid or (require_visible and not spec_has_interval_binding(spec, **fields)):
+        return
+
+    # Use the same unique selector and raw metric scale as the target receipt.
+    row = frame.loc[frame[summary.selector_field] == summary.selector_value].iloc[0]
+    lower = float(row[interval["lower_field"]])
+    upper = float(row[interval["upper_field"]])
+    # The acceptance region for each supported operator is convex, so checking
+    # both endpoints is sufficient, including equal targets with tolerance.
+    if all(
+        target_status(
+            bound, summary.target_value,
+            operator=summary.operator, tolerance=summary.tolerance,
+        )
+        for bound in (lower, upper)
+    ):
+        return
+
+    report.add(
+        "claim.metric.target_uncertainty",
+        WARN,
+        (
+            f"Selected observation {summary.selector_field}={summary.selector_value!r}: "
+            f"point estimate {summary.observed_value:g} meets target "
+            f"{summary.operator} {summary.target_value:g} (tolerance {summary.tolerance:g}), "
+            f"but its {interval['interval_level'] * 100:g}% {interval['interval_kind']} "
+            f"interval [{lower:g}, {upper:g}] includes values that do not meet the target."
+        ),
+        suggestion=(
+            "Describe point-estimate attainment alongside the interval; "
+            "do not infer statistical significance from this check."
+        ),
         field="claim",
     )
 

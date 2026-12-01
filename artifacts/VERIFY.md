@@ -1,5 +1,14 @@
 # VERIFY
 
+2026-12-01 - Cross-check target attainment and uncertainty
+
+- Branch: `feat/target-uncertainty`.
+- Base: `main` at `cd53254c4bbc1230b9e669adc57bc80b8ebe7445`.
+- Added parameterized chart/spec tests for both threshold directions, equality, tolerance, boundary contact, missed points, unrelated rows, invalid bounds and stale receipts.
+- Initial CI run `46671951299`: all four Python lanes reported 961 passed and three failed (stale audit-profile count assertions: 128 vs 129); wheel build/install passed. Target-uncertainty tests passed in all lanes.
+- Updated three count assertions to 129 without relaxing manifest/documentation parity. Follow-up CI pending.
+- Review semantics: WARN only, descriptive, no significance inference.
+
 2026-10-23 - Add explicit observation-state semantics
 
 Environment:

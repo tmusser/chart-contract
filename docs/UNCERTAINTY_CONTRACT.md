@@ -132,3 +132,5 @@ A passing uncertainty contract does **not** prove:
 
 chart-contract verifies field binding, interval identity, explicit claim parity, and deterministic
 bound integrity. Statistical interpretation remains outside the v1 audit boundary.
+
+See [Target attainment with uncertainty](TARGET_CONTRACT.md#target-attainment-with-uncertainty) for the descriptive cross-contract review rule.
