@@ -1,5 +1,13 @@
 # HANDOFF
 
+## Target uncertainty (2026-12-01)
+
+- Branch: `feat/target-uncertainty` against `main`.
+- Rule: `claim.metric.target_uncertainty` (WARN only), shared by chart and spec target audits.
+- Reuses target selection/status and uncertainty bounds; spec receipts and visible bindings must pass.
+- No schema change or new target/interval parameters.
+- Tests added in `tests/test_target_uncertainty.py`; CI execution pending. Review the CI result before merge.
+
 ## Resume Packet
 
 - Goal: distinguish observed numeric zero, structural zero, missing, and suppressed metric evidence so null values cannot silently masquerade as zeros.

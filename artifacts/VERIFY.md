@@ -1,5 +1,13 @@
 # VERIFY
 
+2026-12-01 - Cross-check target attainment and uncertainty
+
+- Branch: `feat/target-uncertainty`.
+- Base: `main` at `cd53254c4bbc1230b9e669adc57bc80b8ebe7445`.
+- Added parameterized chart/spec tests for both threshold directions, equality, tolerance, boundary contact, missed points, unrelated rows, invalid bounds and stale receipts.
+- Test execution pending GitHub Actions; no local execution is claimed.
+- Review semantics: WARN only, descriptive, no significance inference.
+
 2026-10-23 - Add explicit observation-state semantics
 
 Environment:
