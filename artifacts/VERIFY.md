@@ -1,5 +1,14 @@
 # VERIFY
 
+2026-12-02 - Normalized stack category inventory (PR branch)
+
+- Branch: `feat/stack-category-coverage` against `main`.
+- Added opt-in external Vega-Lite `data.stack.category_coverage` source evidence rule for visibly normalized bar/area stacks.
+- Deterministic checks: per-period expected category grid, numeric evidence, explicit structural zeros, unavailable missing/suppressed rows, duplicates, extra source cells, malformed metadata, and visible bindings.
+- Added regression cases in `tests/test_stack_category_coverage.py` and user documentation in `docs/STACK_CATEGORY_COVERAGE.md`.
+- Verification status: tests added, but execution not available in this connector-only session. Review GitHub Actions on the PR before merging; do not report a passing suite without execution.
+
+
 2026-12-01 - Cross-check target attainment and uncertainty
 
 - Branch: `feat/target-uncertainty`.

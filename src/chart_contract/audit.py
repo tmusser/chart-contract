@@ -706,6 +706,8 @@ def audit_spec(
     audit_ratio_spec(report, spec, encoding, resolved_frame, unit)
     from .composition_audit import audit_composition_spec
     audit_composition_spec(report, spec, encoding, resolved_frame)
+    from .stack_category_coverage_audit import audit_stack_category_coverage
+    audit_stack_category_coverage(report, spec, analytical_spec, encoding, resolved_frame)
     audit_metric_definition_spec(report, spec, encoding, resolved_frame)
     from .analysis_scope_audit import audit_analysis_scope_spec
 

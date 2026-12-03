@@ -1,5 +1,16 @@
 # HANDOFF
 
+## Normalized stack category coverage (2026-12-02)
+
+- Branch: `feat/stack-category-coverage`; intended PR against `main`.
+- New opt-in external spec-only rule `data.stack.category_coverage`.
+- Source grid is declared per period; omitted cells fail even when remaining channels normalize to 100%.
+- Explicit `structural_zero` + numeric zero is present; `missing`/`suppressed` are unavailable, not equivalent to zero.
+- No mutation, imputation, arbitrary transforms, or first-party Chart stack builder added.
+- See `docs/STACK_CATEGORY_COVERAGE.md` and `tests/test_stack_category_coverage.py`.
+- Validation: inspect CI after opening PR; suite has not been run locally in this session.
+
+
 ## Target uncertainty (2026-12-01)
 
 - Branch: `feat/target-uncertainty` against `main`.
