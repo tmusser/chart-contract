@@ -1,5 +1,9 @@
 # HANDOFF
 
+## CLI demo (2026-12-13)
+
+Run `chart-contract demo` after installation. Export into a fresh directory with `--export charts` to experiment. The walkthrough uses the existing spec auditor and leaves gate behavior unchanged.
+
 ## Normalized stack category coverage (2026-12-02)
 
 - Branch: `feat/stack-category-coverage`; intended PR against `main`.

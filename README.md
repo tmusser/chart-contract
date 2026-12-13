@@ -8,6 +8,34 @@ Charts should satisfy analytical contracts, not just render.
 
 Stop beautiful AI charts from smuggling weak claims.
 
+## Try it in 30 seconds
+
+East recorded 105 orders and West recorded 100. How can a chart make a 5% lead look like double the orders?
+
+```bash
+python -m pip install .
+chart-contract demo
+```
+
+The demo runs the real auditor on three versions of the same synthetic data.
+
+| Verdict | What changed |
+| --- | --- |
+| BLOCK | Start at 95 and the visible bars measure 10 and 5. |
+| REVIEW | Restore zero and the bars show the true gap. The title still says “Chart”. |
+| READY | Give the chart a specific title, “East recorded five more orders than West.” |
+
+Try changing the baseline yourself. Export to a new directory, edit a spec, then rerun the audit.
+
+```bash
+chart-contract demo --export charts
+chart-contract audit spec charts/clear.vl.json
+```
+
+The demo writes nothing by default and refuses to reuse an existing directory.
+Use `--format markdown` for a walkthrough or `--format json` for the specs and full reports.
+A successful demo exits zero even with the intentional BLOCK. Use `audit spec` for a CI gate.
+
 ## Why This Matters
 
 AI-generated charts can look plausible while hiding weak claims, missing units, missing sources, misleading visual forms, or causal overreach. `chart-contract` makes those assumptions explicit before the chart is shared.
