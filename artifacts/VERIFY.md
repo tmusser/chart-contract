@@ -1,5 +1,9 @@
 # VERIFY
 
+## CLI demo (2026-12-13)
+
+Python 3.12 ran 988 tests successfully (395 warnings), including exported spec replay, existing directory protection and read-only text/Markdown runs. Installed the wheel in a separate environment with system dependencies and confirmed BLOCK, REVIEW and READY from outside the checkout.
+
 2026-12-02 - Normalized stack category inventory (PR branch)
 
 - Branch: `feat/stack-category-coverage` against `main`.

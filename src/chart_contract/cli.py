@@ -421,6 +421,18 @@ def _run_profile_diff(args: argparse.Namespace) -> int:
     return 0
 
 
+def _run_demo(args: argparse.Namespace) -> int:
+    from .demo import run_demo
+
+    try:
+        print(run_demo(args.format, args.export))
+    except FileExistsError as exc:
+        raise CLIError(f"Choose a new export directory. {args.export} already exists.") from exc
+    except OSError as exc:
+        raise CLIError(str(exc)) from exc
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="chart-contract", description="Audit Vega-Lite specs from disk.")
     parser.add_argument(
@@ -430,6 +442,11 @@ def build_parser() -> argparse.ArgumentParser:
     )
 
     subparsers = parser.add_subparsers(dest="command", required=True)
+
+    demo = subparsers.add_parser("demo", help="Audit three versions of a synthetic bar chart.")
+    demo.add_argument("--format", choices=SUPPORTED_REPORT_FORMATS, default="text")
+    demo.add_argument("--export", type=Path, help="Save editable Vega-Lite specs in a new directory.")
+    demo.set_defaults(func=_run_demo)
 
     audit_parser = subparsers.add_parser("audit", help="Audit a chart spec from disk.")
     audit_subparsers = audit_parser.add_subparsers(dest="audit_command", required=True)
